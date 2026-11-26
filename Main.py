@@ -1,40 +1,26 @@
 
-from Menu import show_menu
-from Order import add_order, show_orders
-from Billing import calculate_total, print_invoice
+from Student import Avg, max, min, get_status
 
+# Get student information
+name = input("Enter student name: ")
 
-while True:
+count = int(input("How many grades do you want to enter? "))
 
-    print("\n========== Coffee Shop ==========")
-    print("1. Show Menu")
-    print("2. Add Order")
-    print("3. Show Orders")
-    print("4. Calculate Total")
-    print("5. Print Invoice")
-    print("6. Exit")
+grades = []
 
-    choice = input("Enter your choice: ")
+for i in range(count):
+    grade = float(input(f"Enter grade {i + 1}: "))
+    grades.append(grade)
 
-    if choice == "1":
-        show_menu()
+# Calculate student results
+average = Avg(grades)
+maximum = max(grades)
+minimum = min(grades)
+status = get_status(average)
 
-    elif choice == "2":
-        add_order()
-
-    elif choice == "3":
-        show_orders()
-
-    elif choice == "4":
-        total = calculate_total()
-        print("Total price:", total, "Toman")
-
-    elif choice == "5":
-        print_invoice()
-
-    elif choice == "6":
-        print("Goodbye!")
-        break
-
-    else:
-        print("Invalid choice! Please try again.")
+# Show the results
+print("\nStudent:", name)
+print("Avg =", average)
+print("Max =", maximum)
+print("Min =", minimum)
+print("Status =", status)
